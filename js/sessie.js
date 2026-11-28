@@ -67,7 +67,7 @@ export function maakSessie({
       } else if (punten > 0) {
         uitWachtrij(itemId); // half goed: klaar, reeks blijft staan
       } else {
-        reeks = 0;
+        reeks = Math.floor(reeks / 2); // een foutje kost de helft, niet alles
         uitWachtrij(itemId); // fout: terug op 3 plaatsen verder (of achteraan)
         wachtrij.splice(Math.min(terugkeerAfstand, wachtrij.length), 0, items.find((i) => i.id === itemId));
       }

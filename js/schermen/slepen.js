@@ -171,7 +171,7 @@ export function open(container, params, app) {
     if (!bezig || !hoverPunt) return;
     const { x, y } = hoverPunt;
     let nieuw = null;
-    if (inKaart(x, y)) nieuw = kaart.itemsOnder(x, y)[0] || null;
+    if (inKaart(x, y)) nieuw = kaart.itemsOnder(x, y).filter((t) => !afgerond.has(t))[0] || null;
     if (nieuw === hoverId) return;
     wisHover();
     if (nieuw) {
@@ -294,7 +294,12 @@ export function open(container, params, app) {
       terugInBakje(false);
       return;
     }
-    const treffers = kaart.itemsOnder(aim.x, aim.y);
+    // plekken die al af zijn, zijn op slot: daar telt neerleggen niet
+    const treffers = kaart.itemsOnder(aim.x, aim.y).filter((t) => !afgerond.has(t));
+    if (!treffers.length) {
+      terugInBakje(false);
+      return;
+    }
     if (toets) return legNeer(z, aim, treffers);
     return beoordeel(z, aim, treffers);
   }
@@ -360,7 +365,7 @@ export function open(container, params, app) {
     const n = (foutPerId.get(id) || 0) + 1;
     foutPerId.set(id, n);
     if (n === 1) sessie.antwoord(id, 0, treffers[0] || "");
-    if (reeksUi) reeksUi.zet(0);
+    if (reeksUi) reeksUi.zet(sessie.reeks);
     app.geluid.fout();
     if (n >= 2) {
       kaart.toon(id);

@@ -179,7 +179,7 @@ export function open(container, params, app) {
       // elke keer melden: de sessie zet het item dan opnieuw in de wachtrij
       sessie.antwoord(id, 0, treffers[0] || "");
     }
-    if (reeksUi) reeksUi.zet(0);
+    if (reeksUi) reeksUi.zet(sessie.reeks);
     app.geluid.fout();
     if (treffers[0]) kaart.markeer(treffers[0], "fout");
     app.effecten.schud(paneel);
@@ -207,7 +207,7 @@ export function open(container, params, app) {
     }
     wacht = true;
     sessie.antwoord(id, 0, ""); // elke keer melden, anders komt het item niet terug in de wachtrij
-    if (reeksUi) reeksUi.zet(0);
+    if (reeksUi) reeksUi.zet(sessie.reeks);
     kaart.toon(id);
     kaart.markeer(id, "hint");
     naTijd(toonVolgende, 1500);

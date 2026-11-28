@@ -314,7 +314,7 @@ export function open(container, params, app) {
   }
 
   function fout(item) {
-    reeksUI.zet(0);
+    reeksUI.zet(sessie.reeks);
     geluid("fout");
     app.effecten.schud(veld);
     veld.readOnly = true;

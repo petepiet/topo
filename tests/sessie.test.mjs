@@ -46,7 +46,7 @@ test("fout item blijft terugkomen tot het goed is; daarna is de sessie klaar", (
   assert.equal(s.volgende(), null);
 });
 
-test("reeks telt op bij goed, gaat naar 0 bij fout, blijft bij half", () => {
+test("reeks telt op bij goed, halveert bij fout, blijft bij half", () => {
   const s = vast(maakItems(5));
   s.antwoord(s.volgende().id, 1, "");
   s.antwoord(s.volgende().id, 1, "");
@@ -54,7 +54,7 @@ test("reeks telt op bij goed, gaat naar 0 bij fout, blijft bij half", () => {
   s.antwoord(s.volgende().id, 0.5, "");
   assert.equal(s.reeks, 2);
   s.antwoord(s.volgende().id, 0, "");
-  assert.equal(s.reeks, 0);
+  assert.equal(s.reeks, 1);
 });
 
 test("voortgang telt goede items, niet de fouten", () => {
