@@ -20,6 +20,17 @@ export async function open(container, params, app) {
   const inhoud = el('div', 'scroll start-inhoud');
   container.append(inhoud);
 
+  const wie = opslag.actiefProfiel();
+  if (wie) {
+    const balk = el('div', 'wie-balk');
+    const naam = el('span', 'wie-naam', `Hoi ${wie.naam}`);
+    const wissel = el('button', 'knop-klein wie-wissel', 'Wissel');
+    wissel.type = 'button';
+    wissel.addEventListener('click', () => app.ga('profielen'));
+    balk.append(el('span', `wie-bol kleur-${wie.kleur}`, wie.naam.charAt(0).toUpperCase()), naam, wissel);
+    inhoud.append(balk);
+  }
+
   let index = [];
   try { index = await laadIndex(); }
   catch (e) {

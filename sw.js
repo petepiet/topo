@@ -1,5 +1,5 @@
 // Service worker: offline werken. Versienummer ophogen = nieuwe cache, oude wordt gewist.
-const VERSIE = 'topo-v3';
+const VERSIE = 'topo-v4';
 
 const APP_BESTANDEN = [
   './',
@@ -8,7 +8,7 @@ const APP_BESTANDEN = [
   'css/app.css', 'css/kaart.css', 'css/oefenen.css', 'css/typen.css', 'css/effecten.css', 'css/correctie.css',
   'js/main.js', 'js/opslag.js', 'js/opdracht.js', 'js/ui.js',
   'js/kaart.js', 'js/sessie.js', 'js/nakijken.js', 'js/geluid.js', 'js/effecten.js',
-  'js/schermen/start.js', 'js/schermen/kiezen.js', 'js/schermen/uitslag.js',
+  'js/schermen/start.js', 'js/schermen/profielen.js', 'js/schermen/kiezen.js', 'js/schermen/uitslag.js',
   'js/schermen/slepen.js', 'js/schermen/aanwijzen.js', 'js/schermen/typen.js', 'js/schermen/correctie.js',
   'fonts/arimo-400.woff2', 'fonts/arimo-700.woff2', 'fonts/arimo-400-italic.woff2', 'fonts/arimo-700-italic.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',

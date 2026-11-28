@@ -43,6 +43,7 @@ function hashVoor(scherm, params = {}) {
   const id = params.opdrachtId;
   switch (scherm) {
     case 'start': return '#/start';
+    case 'profielen': return '#/profielen';
     case 'kiezen': return `#/opdracht/${id}`;
     case 'slepen': case 'aanwijzen': case 'typen':
       return `#/${params.modus === 'toets' ? 'toets' : 'oefen'}/${id}/${scherm}`;
@@ -60,10 +61,19 @@ function ga(scherm, params = {}) {
 }
 
 // Hash -> { scherm, params } (params kunnen nog onvolledig zijn); null = terug naar start
+function veiligDecode(t) {
+  try { return decodeURIComponent(t); } catch (e) { return t; }
+}
+
 function leesHash() {
-  const delen = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent).filter(Boolean);
+  const delen = location.hash.replace(/^#\/?/, '').split('/').map(veiligDecode).filter(Boolean);
   const [soort, id, vorm] = delen;
   if (!soort || soort === 'start') return { scherm: 'start', params: {} };
+  if (soort === 'profielen') {
+    // #/profielen/nieuw/Naam1,Naam2 maakt profielen aan (instel-link)
+    const nieuw = id === 'nieuw' && vorm ? vorm.split(',') : null;
+    return { scherm: 'profielen', params: {}, nieuw };
+  }
   if (soort === 'opdracht' && id) return { scherm: 'kiezen', params: { opdrachtId: id } };
   if (soort === 'correctie' && id) return { scherm: 'correctie', params: { opdrachtId: id } };
   if (soort === 'uitslag' && id === 'test') return { scherm: 'uitslag', params: { test: true, opdrachtId: 'west-europa' } };
@@ -79,6 +89,13 @@ async function route() {
   const eigen = wachtend;
   wachtend = null;
   if (!r) { location.replace('#/start'); return; }
+  if (r.nieuw) {
+    try { opslag.maakProfielen(r.nieuw); } catch (e) { console.error(e); }
+    location.replace('#/profielen');
+    return;
+  }
+  // Zonder profiel eerst "Wie ben jij?"
+  if (r.scherm !== 'profielen' && !opslag.actiefProfiel()) { location.replace('#/profielen'); return; }
   let params = r.params;
   if (eigen && eigen.scherm === r.scherm && eigen.params.opdrachtId === r.params.opdrachtId) {
     params = eigen.params;

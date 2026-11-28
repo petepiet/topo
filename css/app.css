@@ -334,3 +334,53 @@ h1, h2, p { margin: 0; }
   .ster-valt, .reeks.springt { animation: none; }
   .voortgang-vul, .schuif-paneel, .schuif-achter { transition: none; }
 }
+
+/* ---------- profielen ---------- */
+.kleur-0 { --kleur: #e5484d; }
+.kleur-1 { --kleur: #ff8a00; }
+.kleur-2 { --kleur: #2e9b57; }
+.kleur-3 { --kleur: #2c74b3; }
+.kleur-4 { --kleur: #6c4bb0; }
+.kleur-5 { --kleur: #d6336c; }
+
+.wie-balk { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 640px; margin: 0 auto; }
+.wie-naam { flex: 1; min-width: 0; font-size: 22px; font-weight: 700; color: var(--blauw-donker); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wie-bol {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--kleur, var(--blauw)); color: #fff; font-size: 22px; font-weight: 700;
+}
+
+.profielen-inhoud { flex: 1; padding: 20px 16px; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+.profielen-titel { font-size: 32px; color: var(--blauw-donker); text-align: center; }
+.profielen-uitleg { color: var(--grijs); text-align: center; }
+.profiel-tegels {
+  width: 100%; max-width: 720px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px;
+}
+.profiel-tegel {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  min-height: 190px; padding: 16px; border: 0; border-radius: 20px;
+  background: var(--wit); box-shadow: var(--schaduw);
+  font-size: 24px; font-weight: 700; color: var(--tekst);
+}
+.profiel-tegel:active { transform: translateY(1px); }
+.profiel-letter {
+  width: 100px; height: 100px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--kleur); color: #fff; font-size: 54px; font-weight: 700;
+}
+.profiel-naam { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+.profiel-tegel-nieuw { background: var(--blauw-licht); color: var(--blauw-donker); box-shadow: none; border: 3px dashed var(--blauw); }
+.profiel-tegel-nieuw .profiel-letter { background: var(--blauw); font-size: 64px; }
+.profiel-acties { display: flex; gap: var(--tussen); width: 100%; }
+.profiel-acties .knop-klein { flex: 1; }
+.knop-gevaar, .knop-gevaar:hover { background: #fde4e4; color: #a12227; }
+.profielen-beheer { margin-top: auto; }
+.profiel-tegel-beheer { cursor: default; }
+
+.dialoog-achter { position: absolute; inset: 0; z-index: 30; background: rgba(0, 0, 0, .4); display: grid; place-items: center; padding: 16px; }
+.dialoog { width: min(420px, 100%); padding: 20px; border-radius: 16px; background: var(--wit); box-shadow: var(--schaduw); display: flex; flex-direction: column; gap: 14px; }
+.dialoog h2 { font-size: 24px; color: var(--blauw-donker); }
+.dialoog input[type=text] { min-height: 56px; padding: 8px 14px; font-size: 24px; border: 2px solid var(--lijn); border-radius: 12px; width: 100%; }
+.dialoog-fout { color: #a12227; font-size: 16px; }
+.dialoog-fout:empty { display: none; }
+.dialoog-knoppen { display: flex; gap: var(--tussen); justify-content: flex-end; flex-wrap: wrap; }
