@@ -142,16 +142,36 @@ export function open(container, params, app) {
   // ---------- schermtoetsenbord: paneel boven het toetsenbord houden ----------
   const vv = window.visualViewport;
   if (vv) {
+    // Open toetsenbord herkennen: op een aanraakscherm, met het invulveld actief,
+    // en de zichtbare hoogte veel kleiner dan het scherm.
+    const aanraak = matchMedia("(pointer: coarse)").matches;
+    let wasOpen = false;
     const pas = () => {
-      const open_ = window.innerHeight - vv.height > 120;
+      // de stand van het apparaat zelf: de pagina wordt met toetsenbord "breder dan hoog"
+      const staand = screen.orientation ? screen.orientation.type.startsWith("portrait") : screen.height > screen.width;
+      const scherm = staand ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      const open_ = aanraak && document.activeElement === veld && vv.height < scherm * 0.68;
       container.classList.toggle("typen-toetsenbord", open_);
       if (open_) {
-        container.style.setProperty("--typen-hoogte", vv.height + "px");
+        document.documentElement.style.setProperty("--app-hoogte", vv.height + "px");
         window.scrollTo(0, 0);
       } else {
-        container.style.removeProperty("--typen-hoogte");
+        document.documentElement.style.removeProperty("--app-hoogte");
+      }
+      if (open_ !== wasOpen) {
+        wasOpen = open_;
+        // na het verspringen van de indeling: kaart op de gevraagde plek zetten
+        later(() => {
+          if (!huidig) return;
+          if (open_) kaart.toon(huidig.id, { zoom: 2.5 });
+          else if (!inUitsnede) kaart.passend();
+          veld.scrollIntoView({ block: "nearest" });
+        }, 120);
       }
     };
+    veld.addEventListener("focus", () => later(pas, 350));
+    veld.addEventListener("blur", () => later(pas, 350));
+    opruim.push(() => document.documentElement.style.removeProperty("--app-hoogte"));
     vv.addEventListener("resize", pas);
     vv.addEventListener("scroll", pas);
     opruim.push(() => {
@@ -222,6 +242,7 @@ export function open(container, params, app) {
     }
     zetCode(huidig);
     toonKaartVoorItem(huidig);
+    if (container.classList.contains("typen-toetsenbord")) kaart.toon(huidig.id, { zoom: 2.5 });
     kaart.markeer(huidig.id, "focus");
     veld.value = "";
     veld.readOnly = false;

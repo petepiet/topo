@@ -187,3 +187,44 @@
 @media (prefers-reduced-motion: reduce) {
   .typen-feedback-verbeter, .typen-verbeter-letter { animation: none; }
 }
+
+/* ---------- Schermtoetsenbord open: compacte vraagbalk ----------
+   De pagina krimpt tot boven het toetsenbord. De vraag en het invulveld
+   komen naast elkaar, zodat de kaart zoveel mogelijk ruimte houdt. */
+.typen-toetsenbord .typen-paneel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 10px;
+}
+.typen-toetsenbord .typen-vraag { grid-column: 1; font-size: 0; }
+.typen-toetsenbord .typen-vraag .typen-code { font-size: 30px; }
+.typen-toetsenbord .typen-veld { grid-column: 2; min-height: 46px; font-size: 19px; padding: 4px 12px; }
+.typen-toetsenbord .typen-knoppen { grid-column: 1; flex-wrap: nowrap; gap: 6px; }
+.typen-toetsenbord .typen-tekens { grid-column: 2; flex-wrap: nowrap; gap: 6px; }
+.typen-toetsenbord .typen-knop,
+.typen-toetsenbord .typen-teken { min-height: 44px; padding: 4px 12px; font-size: 16px; }
+.typen-toetsenbord .typen-teken { width: 44px; padding: 0; font-size: 20px; }
+.typen-toetsenbord .typen-status { grid-column: 1 / -1; order: 0; }
+.typen-toetsenbord .typen-feedback { grid-column: 1 / -1; }
+.typen-toetsenbord .typen-feedback-verbeter { margin-top: 0; padding: 6px 10px; }
+.typen-toetsenbord .typen-verbeter-naam { font-size: 30px; margin: 0; }
+.typen-toetsenbord .typen-verbeter-jij { display: none; }
+.typen-toetsenbord .typen-feedback .typen-juist { font-size: 22px; display: inline; }
+
+/* Staand: vraagbalk BOVEN de kaart, direct onder de titel. Zo zie je altijd de vraag. */
+@media (orientation: portrait) {
+  .typen-toetsenbord .typen-body { grid-template-rows: auto minmax(0, 1fr); }
+  .typen-toetsenbord .typen-paneel { order: -1; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+  .typen-toetsenbord .typen-status { display: none; }
+}
+/* Liggend: titelbalk smaller, zodat de kaart hoger wordt */
+@media (orientation: landscape) {
+  .typen-toetsenbord .typen-paneel { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .typen-toetsenbord .typen-paneel > * { grid-column: 1; }
+  .typen-toetsenbord .typen-vraag { font-size: 16px; }
+}
+/* Titelbalk smaller zolang het toetsenbord open is (staand en liggend) */
+.typen-toetsenbord .kop { min-height: 40px; padding-top: 0; padding-bottom: 0; }
+.typen-toetsenbord .kop-titel { font-size: 17px; }

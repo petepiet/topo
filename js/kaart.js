@@ -386,20 +386,21 @@ export function maakKaart(container, svgTekst, { opdracht } = {}) {
   }
   kaartObj.codePlekken = codePlekken;
 
-  kaartObj.toon = (itemId) => {
+  // opties.zoom: altijd minstens zo ver inzoomen, ook als het item al in beeld is
+  kaartObj.toon = (itemId, opties = {}) => {
     const plekken = codePlekken(itemId);
     if (!plekken.length) return;
     const r = vakRect();
     const marge = 0.12;
     const goed = (p) => p.x > r.left + r.width * marge && p.x < r.right - r.width * marge && p.y > r.top + r.height * marge && p.y < r.bottom - r.height * marge && !(p.kaart === "hoofd" && kaartOpPunt(p.x, p.y) === "belgie");
-    if (plekken.some(goed)) return;
+    if (!opties.zoom && plekken.some(goed)) return;
     const hoofd = plekken.find((p) => p.kaart === "hoofd" && kaartOpPunt(p.x, p.y) !== "belgie");
     if (!hoofd) {
       kaartObj.naarUitsnede("belgie");
       return;
     }
     const s = clientNaarSvg(hoofd.x, hoofd.y);
-    zetVenster(s.x, s.y, Math.max(zoomNu, 2));
+    zetVenster(s.x, s.y, Math.max(zoomNu, opties.zoom || 2));
   };
 
   // ---------- markeren ----------
