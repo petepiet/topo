@@ -365,6 +365,7 @@ export function open(container, params, app) {
     const n = (foutPerId.get(id) || 0) + 1;
     foutPerId.set(id, n);
     if (n === 1) sessie.antwoord(id, 0, treffers[0] || "");
+    else if (n === 2) sessie.straf(2);
     if (reeksUi) reeksUi.zet(sessie.reeks);
     app.geluid.fout();
     if (n >= 2) {

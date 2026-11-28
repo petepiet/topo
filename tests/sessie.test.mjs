@@ -46,15 +46,18 @@ test("fout item blijft terugkomen tot het goed is; daarna is de sessie klaar", (
   assert.equal(s.volgende(), null);
 });
 
-test("reeks telt op bij goed, halveert bij fout, blijft bij half", () => {
-  const s = vast(maakItems(5));
-  s.antwoord(s.volgende().id, 1, "");
-  s.antwoord(s.volgende().id, 1, "");
-  assert.equal(s.reeks, 2);
+test("reeks: +1 bij goed, -2 bij fout, blijft bij half, nooit onder 0", () => {
+  const s = vast(maakItems(8));
+  for (let i = 0; i < 5; i++) s.antwoord(s.volgende().id, 1, "");
+  assert.equal(s.reeks, 5);
   s.antwoord(s.volgende().id, 0.5, "");
-  assert.equal(s.reeks, 2);
+  assert.equal(s.reeks, 5);
   s.antwoord(s.volgende().id, 0, "");
+  assert.equal(s.reeks, 3);
+  s.straf(2); // tweede fout of "Weet ik niet"
   assert.equal(s.reeks, 1);
+  s.straf(2);
+  assert.equal(s.reeks, 0);
 });
 
 test("voortgang telt goede items, niet de fouten", () => {

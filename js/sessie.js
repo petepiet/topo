@@ -17,6 +17,10 @@ function schudden(lijst, willekeur) {
  * items: item-objecten uit opdracht.json. modus: "oefen" | "toets". vorm: "slepen" | "aanwijzen" | "typen".
  * Extra (voor tests): schud (false = vaste volgorde), willekeur, terugkeerAfstand, citoGroepen.
  */
+/** Reeksstraf: een fout -2, een tweede fout op hetzelfde item nog -2, "Weet ik niet" in totaal -4. */
+export const STRAF_FOUT = 2;
+export const STRAF_WEET_NIET = 4;
+
 export function maakSessie({
   items,
   modus = "oefen",
@@ -38,6 +42,12 @@ export function maakSessie({
   }
 
   const sessie = {
+    /** Extra punten van de reeks af (tweede fout, "Weet ik niet"). Nooit onder 0. */
+    straf(n) {
+      if (toets) return;
+      reeks = Math.max(0, reeks - n);
+    },
+
     get reeks() {
       return reeks;
     },
@@ -67,7 +77,7 @@ export function maakSessie({
       } else if (punten > 0) {
         uitWachtrij(itemId); // half goed: klaar, reeks blijft staan
       } else {
-        reeks = Math.floor(reeks / 2); // een foutje kost de helft, niet alles
+        reeks = Math.max(0, reeks - STRAF_FOUT); // een foutje kost 2 punten van de reeks
         uitWachtrij(itemId); // fout: terug op 3 plaatsen verder (of achteraan)
         wachtrij.splice(Math.min(terugkeerAfstand, wachtrij.length), 0, items.find((i) => i.id === itemId));
       }

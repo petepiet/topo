@@ -115,6 +115,11 @@ export function maakReeks(container) {
         label.classList.remove('springt');
         void label.offsetWidth;
         label.classList.add('springt');
+      } else if (n < vorige) {
+        // laat zien hoeveel er af gaat, bijvoorbeeld "-2"
+        const min = el('span', 'reeks-min', '\u2212' + (vorige - n));
+        label.append(min);
+        setTimeout(() => min.remove(), 1200);
       }
       vorige = n;
     },

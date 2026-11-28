@@ -266,6 +266,7 @@ export function open(container, params, app) {
       doorgaan();
       return;
     }
+    if (!toets) sessie.straf(2); // samen met de fout in verwerk: "Weet ik niet" kost 4
     verwerk(0, "");
   }
 

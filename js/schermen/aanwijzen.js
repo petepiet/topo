@@ -178,6 +178,8 @@ export function open(container, params, app) {
     if (pogingen === 1) {
       // elke keer melden: de sessie zet het item dan opnieuw in de wachtrij
       sessie.antwoord(id, 0, treffers[0] || "");
+    } else if (pogingen === 2) {
+      sessie.straf(2); // tweede fout op dezelfde vraag
     }
     if (reeksUi) reeksUi.zet(sessie.reeks);
     app.geluid.fout();
@@ -207,6 +209,7 @@ export function open(container, params, app) {
     }
     wacht = true;
     sessie.antwoord(id, 0, ""); // elke keer melden, anders komt het item niet terug in de wachtrij
+    sessie.straf(2); // samen met de fout hierboven: "Weet ik niet" kost 4
     if (reeksUi) reeksUi.zet(sessie.reeks);
     kaart.toon(id);
     kaart.markeer(id, "hint");

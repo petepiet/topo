@@ -384,3 +384,22 @@ h1, h2, p { margin: 0; }
 .dialoog-fout { color: #a12227; font-size: 16px; }
 .dialoog-fout:empty { display: none; }
 .dialoog-knoppen { display: flex; gap: var(--tussen); justify-content: flex-end; flex-wrap: wrap; }
+
+/* Reeksstraf: "-2" zakt rood weg uit de teller */
+.reeks { position: relative; }
+.reeks-min {
+  position: absolute;
+  right: -6px;
+  top: -4px;
+  font-weight: 800;
+  font-size: 18px;
+  color: #d63031;
+  pointer-events: none;
+  animation: reeks-min 1.2s ease-out forwards;
+}
+@keyframes reeks-min {
+  0% { opacity: 0; transform: translateY(-4px) scale(.8); }
+  15% { opacity: 1; transform: translateY(0) scale(1.2); }
+  100% { opacity: 0; transform: translateY(22px) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .reeks-min { animation: none; } }
