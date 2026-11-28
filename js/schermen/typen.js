@@ -1,6 +1,6 @@
 // typen.js - niveau 3 (oefenen) en toets in de vorm "typen" (ONTWERP 4.8, 4.9, 4.10)
 import { maakSessie } from "../sessie.js";
-import { controleer } from "../nakijken.js";
+import { beoordeel, verschil } from "../nakijken.js";
 import { maakKaart } from "../kaart.js";
 
 let opruim = [];
@@ -232,6 +232,7 @@ export function open(container, params, app) {
     clearTimeout(wacht);
     wacht = null;
     veld.readOnly = false;
+    veld.classList.remove("typen-veld-verbeterd");
     zetFeedback(null);
     toonVolgende();
   }
@@ -255,7 +256,8 @@ export function open(container, params, app) {
       veld.focus({ preventScroll: true });
       return;
     }
-    verwerk(controleer(invoer, huidig, { halvePunten }), invoer.trim());
+    const uitslag = beoordeel(invoer, huidig, { modus: toets ? "toets" : "oefen", halvePunten });
+    verwerk(uitslag.punten, invoer.trim(), uitslag);
   }
 
   function opgeven() {
@@ -267,7 +269,7 @@ export function open(container, params, app) {
     verwerk(0, "");
   }
 
-  function verwerk(punten, tekst) {
+  function verwerk(punten, tekst, uitslag = null) {
     const item = huidig;
     sessie.antwoord(item.id, punten, tekst);
     updateVoortgang();
@@ -277,6 +279,7 @@ export function open(container, params, app) {
       toonVolgende();
       return;
     }
+    if (punten === 1 && uitslag && uitslag.soort !== "goed") return bijnaGoed(item, tekst, uitslag);
     if (punten === 1) return goed(item, tekst);
     if (punten === 0.5) return bijna(item);
     return fout(item);
@@ -311,6 +314,55 @@ export function open(container, params, app) {
     zetFeedback(juisteNaam("Bijna! Het is ", item.naam), "typen-feedback-bijna", 2500);
     pilEnSterren(item, veld.getBoundingClientRect(), veld.value.trim());
     toonVolgende();
+  }
+
+  const TIPS = {
+    hoofdletter: "Let op de hoofdletter!",
+    accent: "Let op de puntjes of het streepje boven de letter!",
+    tikfout: "Let op de spelling!",
+  };
+
+  // Welke tip past: hoofdletter, puntjes/accent, spelling (of een combinatie).
+  function tipVoor(tekst, uitslag, letters) {
+    const kaal = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const tips = [];
+    const gemarkeerd = letters.filter((l) => l.anders).map((l) => l.teken);
+    const eerste = Array.from(tekst)[0] || "";
+    const juistEerste = Array.from(uitslag.juist)[0] || "";
+    const hoofdletter =
+      uitslag.soort === "hoofdletter" ||
+      (eerste !== juistEerste && kaal(eerste).toLowerCase() === kaal(juistEerste).toLowerCase()) ||
+      gemarkeerd.some((t) => t !== t.toLowerCase() && Array.from(tekst).includes(t.toLowerCase()));
+    const accent = gemarkeerd.some((t) => kaal(t) !== t);
+    if (hoofdletter) tips.push("met een hoofdletter");
+    if (accent) tips.push("let op de puntjes of het streepje boven de letter");
+    if (uitslag.soort === "tikfout") tips.push("let op de spelling");
+    if (!tips.length) return TIPS[uitslag.soort] || "";
+    const zin = tips.join(", en ");
+    return zin.charAt(0).toUpperCase() + zin.slice(1) + "!";
+  }
+
+  // Goed gerekend, maar de leerling ziet groot hoe het precies moet.
+  function bijnaGoed(item, tekst, uitslag) {
+    const r = sessie.reeks;
+    reeksUI.zet(r);
+    geluid("ding", r);
+    if (r > 0 && r % 5 === 0) later(() => geluid("mijlpaal"), 120);
+    veld.value = uitslag.juist; // verbeterd in het veld zelf
+    veld.readOnly = true;
+    veld.classList.add("typen-veld-verbeterd");
+    zetFeedback((f) => {
+      const letters = verschil(tekst, uitslag.juist);
+      f.append(el("div", "typen-verbeter-kop", "Goed! " + tipVoor(tekst, uitslag, letters)));
+      const naam = el("div", "typen-verbeter-naam");
+      for (const { teken, anders } of letters) {
+        naam.append(anders ? el("mark", "typen-verbeter-letter", teken) : document.createTextNode(teken));
+      }
+      f.append(naam);
+      f.append(el("div", "typen-verbeter-jij", "Jij typte: " + tekst));
+    }, "typen-feedback-verbeter");
+    pilEnSterren(item, veld.getBoundingClientRect(), uitslag.juist);
+    wacht = later(doorgaan, 3000);
   }
 
   function fout(item) {

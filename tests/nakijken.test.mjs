@@ -88,3 +88,38 @@ test("sterren: 59% = 0, 60% = 1, 80% = 2, 100% = 3", () => {
 test("sterren tellen alleen met alle Cito-groepen", () => {
   assert.equal(sterren(1, false), 0);
 });
+
+import { beoordeel, verschil } from "../js/nakijken.js";
+
+test("beoordeel: hoofdletter, accent en tikfout tellen in oefenen als goed", () => {
+  const b = item("België");
+  assert.deepEqual(beoordeel("belgië", b), { punten: 1, soort: "hoofdletter", juist: "België" });
+  assert.equal(beoordeel("Belgie", b).soort, "accent");
+  assert.equal(beoordeel("belgie", b).soort, "accent");
+  assert.equal(beoordeel("Belgei", b).soort, "tikfout");
+  assert.equal(beoordeel("Belgei", b).punten, 1);
+  assert.equal(beoordeel("België", b).soort, "goed");
+});
+
+test("beoordeel: in een toets is bijna goed niet goed", () => {
+  const b = item("België");
+  assert.equal(beoordeel("belgië", b, { modus: "toets" }).punten, 0);
+  assert.equal(beoordeel("belgië", b, { modus: "toets", halvePunten: true }).punten, 0.5);
+});
+
+test("beoordeel: te veel fouten blijft fout; korte namen streng", () => {
+  assert.equal(beoordeel("Frnkrijkk", item("Frankrijk")).soort, "tikfout"); // 9 letters: 2 mag
+  assert.equal(beoordeel("Duitsland", item("Frankrijk")).soort, "fout");
+  assert.equal(beoordeel("Rijm", item("Rijn")).soort, "tikfout");
+  assert.equal(beoordeel("Bo", item("Rijn")).soort, "fout");
+  assert.equal(beoordeel("Ro", item("Bo")).soort, "fout");
+});
+
+test("verschil markeert de letters die verbeterd moeten worden", () => {
+  const v = verschil("parijs", "Parijs");
+  assert.deepEqual(v.filter((x) => x.anders).map((x) => x.teken), ["P"]);
+  const w = verschil("Belgie", "België");
+  assert.deepEqual(w.filter((x) => x.anders).map((x) => x.teken), ["ë"]);
+  const t = verschil("Londn", "Londen");
+  assert.deepEqual(t.filter((x) => x.anders).map((x) => x.teken), ["e"]);
+});
