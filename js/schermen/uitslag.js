@@ -121,6 +121,7 @@ export async function open(container, params, app) {
       ? 'Sterren verdien je met alle Cito-groepen.'
       : sterren === 3 ? 'Alles in één keer goed!' : sterren === 0 ? 'Oefen de fouten nog even, dan lukt het!' : ''));
   }
+  if (!isToets && params.nieuwRecord > 0) boven.append(el('p', 'uitslag-record', `\uD83D\uDD25 Nieuw record: ${params.nieuwRecord}!`));
   const boodschap = el('p', 'uitslag-boodschap');
   boven.append(boodschap);
 

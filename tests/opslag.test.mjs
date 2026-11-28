@@ -107,3 +107,21 @@ test("zonder localStorage werkt het in het geheugen", () => {
   globalThis.localStorage = oud;
   opslag.herlaad();
 });
+
+test("reeksrecord: alleen hoger bewaren, per opdracht en per profiel", () => {
+  schoon();
+  const a = opslag.maakProfiel("Naam1", { actief: true });
+  const b = opslag.maakProfiel("Naam2");
+  assert.equal(opslag.record("x"), 0);
+  assert.equal(opslag.bewaarRecord("x", 7), true);
+  assert.equal(opslag.bewaarRecord("x", 5), false);
+  assert.equal(opslag.record("x"), 7);
+  assert.equal(opslag.record("y"), 0);
+  opslag.zetActiefProfiel(b.id);
+  assert.equal(opslag.record("x"), 0);
+  opslag.bewaarRecord("x", 3);
+  opslag.zetActiefProfiel(a.id);
+  assert.equal(opslag.record("x"), 7);
+  opslag.herlaad();
+  assert.equal(opslag.record("x"), 7);
+});

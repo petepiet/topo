@@ -98,19 +98,46 @@ export function maakVoortgang(container) {
 }
 
 // Reeksteller: rond label "Reeks 4". Springt bij +1, kleurt oranje vanaf 5 en rood-oranje vanaf 10.
-export function maakReeks(container) {
+// Vlam groeit bij 10, 20 en 30+. Met opdrachtId erbij: toont "Record N", bewaart een nieuw record
+// meteen en viert het eenmalig (banner, confetti, geluid) als het oude record (> 0) wordt gepasseerd.
+export function maakReeks(container, { opdrachtId } = {}) {
   const label = el('div', 'reeks');
+  const vlam = el('span', 'reeks-vlam', '\uD83D\uDD25');
   const woord = el('span', 'reeks-woord', 'Reeks');
   const getal = el('b', 'reeks-getal', '0');
-  label.append(woord, getal);
-  container.append(label);
+  label.append(vlam, woord, getal);
+  const recordEl = el('span', 'reeks-record');
+  recordEl.hidden = true;
+  const houder = el('div', 'reeks-houder');
+  houder.append(label, recordEl);
+  container.append(houder);
+  const oud = opdrachtId ? opslag.record(opdrachtId) : 0; // record aan het begin van de ronde
+  let gevierd = false;
+  let piek = 0; // hoogste reeks in deze ronde die boven het oude record kwam
+  const toonRecord = (n) => {
+    const r = Math.max(oud, n);
+    recordEl.hidden = !opdrachtId || r <= 0;
+    recordEl.textContent = 'Record ' + r;
+  };
+  toonRecord(0);
   let vorige = 0;
   return {
     element: label,
+    nieuwRecord: () => piek,
     zet(n) {
       getal.textContent = String(n);
       label.classList.toggle('is-warm', n >= 5 && n < 10);
       label.classList.toggle('is-heet', n >= 10);
+      label.classList.toggle('vlam-1', n >= 10 && n < 20);
+      label.classList.toggle('vlam-2', n >= 20 && n < 30);
+      label.classList.toggle('vlam-3', n >= 30);
+      if (opdrachtId) {
+        const boven = oud > 0 && n > oud;
+        label.classList.toggle('is-record', boven);
+        if (n > oud) { opslag.bewaarRecord(opdrachtId, n); if (oud > 0) piek = Math.max(piek, n); }
+        toonRecord(n);
+        if (boven && !gevierd) { gevierd = true; vierRecord(); }
+      }
       if (n > vorige) {
         label.classList.remove('springt');
         void label.offsetWidth;
@@ -124,6 +151,16 @@ export function maakReeks(container) {
       vorige = n;
     },
   };
+}
+
+// Feestmoment bij een nieuw reeksrecord: banner, confetti en geluid (app.geluid regelt aan/uit).
+function vierRecord() {
+  const banner = el('div', 'record-banner', '\uD83D\uDD25 Nieuw record! \uD83D\uDD25');
+  banner.setAttribute('role', 'status');
+  document.body.append(banner);
+  setTimeout(() => banner.remove(), 2400);
+  try { appRef && appRef.effecten && appRef.effecten.confetti(); } catch (e) { console.error(e); }
+  try { appRef && appRef.geluid && appRef.geluid.mijlpaal(); } catch (e) { console.error(e); }
 }
 
 // Knoppen rechtsonder op de kaart: + - passend Belgie. container krijgt position: relative via CSS.

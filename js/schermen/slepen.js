@@ -74,7 +74,7 @@ export function open(container, params, app) {
   if (!toets) {
     const reeksHouder = document.createElement("div");
     rij.appendChild(reeksHouder);
-    reeksUi = app.ui.maakReeks(reeksHouder);
+    reeksUi = app.ui.maakReeks(reeksHouder, { opdrachtId });
   }
 
   const bakje = document.createElement("div");
@@ -400,6 +400,7 @@ export function open(container, params, app) {
         niveau: params.niveau ?? null,
         itemIds,
         resultaat: sessie.resultaat(),
+        nieuwRecord: reeksUi ? reeksUi.nieuwRecord() : 0,
       });
     if (toets) {
       ga();

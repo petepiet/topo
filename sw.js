@@ -1,5 +1,5 @@
 // Service worker: offline werken. Versienummer ophogen = nieuwe cache, oude wordt gewist.
-const VERSIE = 'topo-v9';
+const VERSIE = 'topo-v10';
 
 const APP_BESTANDEN = [
   './',

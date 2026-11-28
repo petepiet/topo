@@ -404,3 +404,30 @@ h1, h2, p { margin: 0; }
   100% { opacity: 0; transform: translateY(22px) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) { .reeks-min { animation: none; } }
+
+/* Reeksrecord en groeiende vlam */
+.reeks-houder { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.reeks-record { font-size: 11px; color: var(--grijs); line-height: 1; white-space: nowrap; }
+.reeks-vlam { display: none; line-height: 1; }
+.reeks.vlam-1 .reeks-vlam, .reeks.vlam-2 .reeks-vlam, .reeks.vlam-3 .reeks-vlam { display: inline; }
+.reeks.vlam-1 .reeks-vlam { font-size: 16px; }
+.reeks.vlam-2 .reeks-vlam { font-size: 22px; animation: vlam-flakker .5s infinite alternate; }
+.reeks.vlam-3 .reeks-vlam { font-size: 28px; animation: vlam-flakker .35s infinite alternate; }
+@keyframes vlam-flakker { from { transform: scale(1) rotate(-4deg); } to { transform: scale(1.18) rotate(4deg); } }
+.reeks.is-record { background: linear-gradient(135deg, #ffd23c, #ff7a1a); color: #5a2300; box-shadow: 0 0 10px 2px rgba(255, 150, 20, .75); }
+.record-banner {
+  position: fixed; top: 38%; left: 0; right: 0; z-index: 1000; text-align: center;
+  font-size: clamp(28px, 7vw, 56px); font-weight: 800; color: #fff; pointer-events: none;
+  text-shadow: 0 3px 0 #c0390b, 0 0 18px rgba(255, 140, 0, .9);
+  animation: record-banner 2.4s ease-out forwards;
+}
+@keyframes record-banner {
+  0% { transform: translateX(-110%) scale(.8); opacity: 0; }
+  20% { transform: translateX(0) scale(1.1); opacity: 1; }
+  30% { transform: scale(1); }
+  80% { transform: scale(1); opacity: 1; }
+  100% { transform: translateX(110%) scale(1); opacity: 0; }
+}
+.uitslag-record { font-weight: 800; font-size: 20px; color: #c0390b; margin: 4px 0; }
+.opdracht-record { margin: 4px 0 0; font-weight: 700; color: #c0390b; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .reeks-vlam, .record-banner { animation: none; } .record-banner { opacity: 1; } }

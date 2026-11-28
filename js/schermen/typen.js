@@ -86,7 +86,7 @@ export function open(container, params, app) {
   if (!toets) {
     const reeksBox = el("div", "typen-status-reeks");
     status.append(reeksBox);
-    reeksUI = app.ui.maakReeks(reeksBox);
+    reeksUI = app.ui.maakReeks(reeksBox, { opdrachtId: params.opdrachtId });
     reeksUI.zet(0);
   }
 
@@ -407,6 +407,7 @@ export function open(container, params, app) {
       niveau: params.niveau ?? (toets ? null : 3),
       itemIds: params.itemIds,
       resultaat: sessie.resultaat(),
+      nieuwRecord: reeksUI ? reeksUI.nieuwRecord() : 0,
     });
   }
 

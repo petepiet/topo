@@ -59,6 +59,7 @@ export async function open(container, params, app) {
       sterrenBlok.append(rij);
     });
     tekst.append(sterrenBlok);
+    if (stand.record > 0) tekst.append(el('p', 'opdracht-record', `\uD83D\uDD25 Record: ${stand.record}`));
 
     const laatste = stand.toetsen[stand.toetsen.length - 1];
     tekst.append(el('p', 'opdracht-toets', laatste

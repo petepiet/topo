@@ -52,6 +52,7 @@ function opdrachtDeel(data, id) {
   o.sterren = Object.assign({ 1: 0, 2: 0, 3: 0 }, o.sterren || {});
   if (!Array.isArray(o.toetsen)) o.toetsen = [];
   if (!('keuze' in o)) o.keuze = null;
+  if (typeof o.record !== 'number') o.record = 0;
   return o;
 }
 
@@ -81,6 +82,20 @@ export function bewaarSterren(id, niveau, sterren) {
   const o = opdrachtDeel(data, id);
   if (sterren > (o.sterren[niveau] || 0)) o.sterren[niveau] = sterren;
   schrijf(data);
+}
+
+// Hoogste reeks per opdracht (per profiel). Bewaart alleen als n hoger is.
+export function record(id) {
+  return opdrachtDeel(lees(), id).record || 0;
+}
+
+export function bewaarRecord(id, n) {
+  const data = lees();
+  const o = opdrachtDeel(data, id);
+  if (!(n > (o.record || 0))) return false;
+  o.record = n;
+  schrijf(data);
+  return true;
 }
 
 export function bewaarToets(id, toets) {
