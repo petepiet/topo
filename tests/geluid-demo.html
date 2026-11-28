@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geluiden en effecten - demo</title>
+<link rel="stylesheet" href="../css/effecten.css">
+<style>
+  body { font-family: Arimo, Arial, sans-serif; font-size: 18px; margin: 0; background: #f6f4ee; color: #1a1a1a; }
+  header { background: #2c74b3; color: #fff; padding: 12px 16px; font-weight: 700; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h2 { font-size: 18px; margin: 24px 0 8px; color: #2c74b3; }
+  .rij { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button { min-height: 48px; min-width: 48px; padding: 8px 16px; font: inherit; border-radius: 10px; border: 2px solid #2c74b3; background: #fff; color: #2c74b3; cursor: pointer; }
+  button:active { transform: scale(.97); }
+  button.aan { background: #2c74b3; color: #fff; font-weight: 700; }
+  label { display: inline-flex; align-items: center; gap: 8px; }
+  input[type=text], input[type=number] { min-height: 48px; padding: 4px 12px; font: inherit; border: 2px solid #9aa7b3; border-radius: 10px; box-sizing: border-box; }
+  #doel { display: inline-block; font-size: 34px; font-weight: 700; color: #1f78c1; padding: 8px 16px; border-bottom: 3px solid #ff8a00; margin-left: 40px; }
+  #schudvak { display: inline-block; padding: 12px 18px; background: #fff; border: 2px solid #9aa7b3; border-radius: 10px; }
+  #cijfer { font-size: 64px; font-weight: 700; min-width: 3.2em; }
+  #tikveld { min-height: 1.5em; margin-top: 8px; color: #555; }
+  .opm { color: #555; font-size: 16px; }
+</style>
+</head>
+<body>
+<header>Demo: geluiden en effecten (taak 4)</header>
+<main>
+  <p class="opm">Open dit via een webserver (bijvoorbeeld <code>python3 -m http.server 8000</code> in de projectmap en dan <code>/tests/geluid-demo.html</code>), want de pagina gebruikt JavaScript-modules. Het geluid start pas na de eerste tik.</p>
+
+  <h2>Geluid</h2>
+  <div class="rij">
+    <button id="aanuit" class="aan" type="button">Geluid: aan</button>
+  </div>
+
+  <h2>Goed-geluiden met reekshoogte</h2>
+  <div class="rij">
+    <label>Reeks <input id="reeks" type="number" min="1" max="20" value="1" style="width:5em"></label>
+    <button data-g="plop" type="button">plop</button>
+    <button data-g="ding" type="button">ding</button>
+    <button id="oploop" type="button">Reeks 1 tot 13 (plop + ding)</button>
+  </div>
+
+  <h2>Overige geluiden</h2>
+  <div class="rij">
+    <button data-g="fout" type="button">fout</button>
+    <button data-g="mijlpaal" type="button">mijlpaal</button>
+    <button data-g="jingle" type="button">jingle</button>
+    <button data-g="tik" type="button">tik</button>
+    <button data-g="ster1" type="button">ster 1</button>
+    <button data-g="ster2" type="button">ster 2</button>
+    <button data-g="ster3" type="button">ster 3</button>
+    <button id="sterren3" type="button">3 sterren achter elkaar</button>
+  </div>
+
+  <h2>Effecten</h2>
+  <div class="rij">
+    <button id="sterretjes" type="button">Sterretjes (op deze knop)</button>
+    <span id="schudvak">Schud mij</span>
+    <button id="schud" type="button">Schudden</button>
+    <button id="confetti" type="button">Confetti</button>
+  </div>
+
+  <h2>Vliegen (goed getypt)</h2>
+  <div class="rij">
+    <input id="veld" type="text" value="Rhône" aria-label="Tekst">
+    <button id="vlieg" type="button">Vlieg naar de code</button>
+    <span id="doel">k</span>
+  </div>
+
+  <h2>Cijfer optellen</h2>
+  <div class="rij">
+    <label>Cijfer <input id="cijferin" type="number" min="1" max="10" step="0.1" value="8.2" style="width:5em"></label>
+    <button id="tel" type="button">Tel op (1,5 s, met tik)</button>
+  </div>
+  <div id="cijfer">1,0</div>
+
+  <h2>Alles samen: een uitslag</h2>
+  <div class="rij"><button id="uitslag" type="button">Cijfer + confetti + jingle</button></div>
+  <div id="tikveld"></div>
+</main>
+
+<script type="module">
+  import * as geluid from "../js/geluid.js";
+  import * as effecten from "../js/effecten.js";
+
+  const $ = (id) => document.getElementById(id);
+  const reeks = () => Math.max(1, +$("reeks").value || 1);
+  const pauze = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // Elke tik ontgrendelt het geluid (browsers eisen een gebruikersactie).
+  addEventListener("pointerdown", () => geluid.ontgrendel(), true);
+  addEventListener("keydown", () => geluid.ontgrendel(), true);
+
+  $("aanuit").addEventListener("click", () => {
+    geluid.zetAan(!geluid.isAan());
+    $("aanuit").textContent = "Geluid: " + (geluid.isAan() ? "aan" : "uit");
+    $("aanuit").classList.toggle("aan", geluid.isAan());
+  });
+
+  document.querySelectorAll("[data-g]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const g = b.dataset.g;
+      if (g === "plop") geluid.plop(reeks());
+      else if (g === "ding") geluid.ding(reeks());
+      else if (g.startsWith("ster")) geluid.ster(+g.slice(4));
+      else geluid[g]();
+    });
+  });
+
+  $("oploop").addEventListener("click", async () => {
+    for (let n = 1; n <= 13; n++) {
+      $("reeks").value = n;
+      geluid.plop(n);
+      await pauze(260);
+      geluid.ding(n);
+      if (n % 5 === 0) { await pauze(120); geluid.mijlpaal(); }
+      await pauze(520);
+    }
+  });
+
+  $("sterren3").addEventListener("click", async () => {
+    for (let n = 1; n <= 3; n++) { geluid.ster(n); await pauze(300); }
+  });
+
+  $("sterretjes").addEventListener("click", (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    effecten.sterretjes(r.left + r.width / 2, r.top + r.height / 2);
+  });
+  const schud = () => effecten.schud($("schudvak"));
+  $("schud").addEventListener("click", () => { schud(); geluid.fout(); });
+  $("schudvak").addEventListener("click", schud);
+  $("confetti").addEventListener("click", () => effecten.confetti());
+
+  $("vlieg").addEventListener("click", async () => {
+    const van = $("veld").getBoundingClientRect();
+    const naar = $("doel").getBoundingClientRect();
+    const x = naar.left + naar.width / 2, y = naar.top + naar.height / 2;
+    geluid.ding(reeks());
+    await effecten.vlieg($("veld").value || "Rhône", van, x, y);
+    effecten.sterretjes(x, y);
+  });
+
+  $("tel").addEventListener("click", () => effecten.telOp($("cijfer"), +$("cijferin").value || 1, 1500));
+
+  $("uitslag").addEventListener("click", async () => {
+    const c = +$("cijferin").value || 1;
+    await effecten.telOp($("cijfer"), c, 1500);
+    if (c >= 5.5) { geluid.jingle(); effecten.confetti(); $("tikveld").textContent = "Gehaald: confetti en jingle."; }
+    else { geluid.jingle(); $("tikveld").textContent = "Oefen de fouten nog even, dan lukt het!"; }
+  });
+</script>
+</body>
+</html>

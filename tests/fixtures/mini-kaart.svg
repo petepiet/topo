@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" id="topokaart">
+  <defs>
+    <clipPath id="land-hoofd"><path d="M230,380 L720,380 L720,1050 L300,1050 L230,700 Z"/></clipPath>
+    <clipPath id="kader-belgie"><path d="M0,1035 L265,1035 L380,1150 L380,1400 L0,1400 Z"/></clipPath>
+    <style>
+      .zee{fill:#a8bdc9}
+      .land{stroke:#6d5b4b;stroke-width:.9}
+      .land-overig{fill:#f2ecb3}
+      .rivier{fill:none;stroke:#2b86c5;stroke-width:1.6;stroke-linecap:round}
+      .stip{fill:#1a1a1a}
+      .code{font-family:Arimo,Arial,sans-serif;user-select:none}
+      .code-land{fill:#1a1a1a;font-weight:700;font-size:22px}
+      .code-gebied{fill:#1a1a1a;font-weight:700;font-style:italic;font-size:20px}
+      .code-stad{fill:#d6204e;font-weight:700;font-size:17px}
+      .code-water{fill:#1f78c1;font-weight:700;font-size:18px}
+      .code-gebergte{fill:#1a1a1a;font-size:18px}
+      .code-plus-gebied{fill:#5a5a5a;font-style:italic;font-size:15px}
+      .kader{fill:none;stroke:#fff;stroke-width:7}
+      .kader-rand{fill:none;stroke:#9a9a9a;stroke-width:1}
+    </style>
+  </defs>
+
+  <g id="hoofd" data-kaart="hoofd">
+    <rect class="zee" x="0" y="0" width="1000" height="1400"/>
+    <g class="laag-land">
+      <path class="land land-overig" d="M200,1050 L720,1050 L760,1250 L300,1300 L200,1150 Z"/>
+      <path class="land land-overig" d="M720,380 L900,420 L920,900 L720,1050 Z"/>
+
+      <path id="hoofd-ierland-vlak" data-item="ierland" data-rol="vlak" class="land" fill="#f3e88e" d="M230,480 L310,470 L320,580 L250,600 Z"/>
+
+      <g id="hoofd-verenigd-koninkrijk-vlak" data-item="verenigd-koninkrijk" data-rol="vlak">
+        <path id="hoofd-schotland-vlak" data-item="schotland" data-rol="vlak" class="land" fill="#9fbe7e" d="M360,380 L430,400 L440,520 L350,540 Z"/>
+        <path id="hoofd-engeland-vlak" data-item="engeland" data-rol="vlak" class="land" fill="#9fbe7e" d="M350,540 L440,520 L450,640 L380,660 L340,620 Z"/>
+      </g>
+
+      <path id="hoofd-nederland-vlak" data-item="nederland" data-rol="vlak" class="land" fill="#f2973e" d="M500,520 L560,520 L565,610 L520,640 L495,600 Z"/>
+      <path id="hoofd-duitsland-vlak" data-item="duitsland" data-rol="vlak" class="land" fill="#f7e43c" d="M570,480 L700,480 L720,700 L600,720 L575,700 L565,610 Z"/>
+      <g id="hoofd-belgie-vlak" data-item="belgie" data-rol="vlak">
+        <path class="land" fill="#a39d4c" d="M480,640 L540,640 L555,690 L545,700 L520,720 L470,690 Z"/>
+      </g>
+      <path id="hoofd-luxemburg-land-vlak" data-item="luxemburg-land" data-rol="vlak" class="land" fill="#5e7044" d="M545,700 L575,700 L575,740 L548,740 Z"/>
+      <path id="hoofd-frankrijk-vlak" data-item="frankrijk" data-rol="vlak" class="land" fill="#a3a3d8" d="M330,700 L470,690 L520,720 L545,700 L548,740 L575,740 L600,800 L560,960 L420,1010 L300,950 L280,800 Z"/>
+    </g>
+    <g class="laag-gebergte" clip-path="url(#land-hoofd)">
+      <path id="hoofd-alpen-vlak" data-item="alpen" data-rol="vlak" class="gebergte" fill="none" stroke="#8f8377" stroke-opacity="0.85" stroke-width="62" stroke-linecap="round" stroke-linejoin="round" pointer-events="stroke" d="M600,900 Q660,850 760,880"/>
+    </g>
+    <g class="laag-rivieren">
+      <path id="hoofd-maas-lijn" data-item="maas" data-rol="lijn" class="rivier" d="M520,900 L530,800 L548,745 L540,705 L520,650"/>
+    </g>
+    <g class="laag-raak">
+      <path id="hoofd-maas-raak" data-item="maas" data-rol="raak" class="raak" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" d="M520,900 L530,800 L548,745 L540,705 L520,650"/>
+      <path id="hoofd-normandie-raak" data-item="normandie" data-rol="raak" class="raak" fill="transparent" d="M330,700 L420,700 L420,760 L330,760 Z"/>
+    </g>
+    <g class="laag-stippen">
+      <circle id="hoofd-brussel-stip" data-item="brussel" data-rol="stip" class="stip" r="3.2" cx="505" cy="680"/>
+      <circle id="hoofd-luxemburg-stad-stip" data-item="luxemburg-stad" data-rol="stip" class="stip" r="3.2" cx="562" cy="722"/>
+      <circle id="hoofd-lyon-stip" data-item="lyon" data-rol="stip" class="stip" r="3.2" cx="500" cy="900"/>
+    </g>
+    <g class="laag-codes">
+      <text id="hoofd-ierland-code" data-item="ierland" data-rol="code" class="code code-land" text-anchor="middle" dominant-baseline="central" x="275" y="535">A</text>
+      <text id="hoofd-verenigd-koninkrijk-code" data-item="verenigd-koninkrijk" data-rol="code" class="code code-land" text-anchor="middle" dominant-baseline="central" x="480" y="470">B</text>
+      <text id="hoofd-schotland-code" data-item="schotland" data-rol="code" class="code code-gebied" text-anchor="middle" dominant-baseline="central" x="395" y="460">H</text>
+      <text id="hoofd-engeland-code" data-item="engeland" data-rol="code" class="code code-gebied" text-anchor="middle" dominant-baseline="central" x="395" y="590">I</text>
+      <text id="hoofd-nederland-code" data-item="nederland" data-rol="code" class="code code-land" text-anchor="middle" dominant-baseline="central" x="530" y="570">C</text>
+      <text id="hoofd-duitsland-code" data-item="duitsland" data-rol="code" class="code code-land" text-anchor="middle" dominant-baseline="central" x="645" y="590">D</text>
+      <text id="hoofd-belgie-code" data-item="belgie" data-rol="code" class="code code-land" text-anchor="middle" dominant-baseline="central" x="505" y="710">E</text>
+      <text id="hoofd-luxemburg-land-code" data-item="luxemburg-land" data-rol="code" class="code code-land" text-anchor="middle" dominant-baseline="central" x="561" y="752">F</text>
+      <text id="hoofd-frankrijk-code" data-item="frankrijk" data-rol="code" class="code code-land" text-anchor="middle" dominant-baseline="central" x="430" y="850">G</text>
+      <text id="hoofd-brussel-code" data-item="brussel" data-rol="code" class="code code-stad" text-anchor="middle" dominant-baseline="central" x="505" y="663">3</text>
+      <text id="hoofd-luxemburg-stad-code" data-item="luxemburg-stad" data-rol="code" class="code code-stad" text-anchor="start" dominant-baseline="central" x="570" y="722">4</text>
+      <text id="hoofd-lyon-code" data-item="lyon" data-rol="code" class="code code-stad" text-anchor="start" dominant-baseline="central" x="508" y="900">14</text>
+      <text id="hoofd-noordzee-code" data-item="noordzee" data-rol="code" class="code code-water" text-anchor="middle" dominant-baseline="central" x="520" y="430">c</text>
+      <text id="hoofd-atlantische-oceaan-code" data-item="atlantische-oceaan" data-rol="code" class="code code-water" text-anchor="middle" dominant-baseline="central" x="120" y="900">a</text>
+      <text id="hoofd-maas-code" data-item="maas" data-rol="code" class="code code-water" text-anchor="middle" dominant-baseline="central" x="500" y="820">h</text>
+      <text id="hoofd-alpen-code" data-item="alpen" data-rol="code" class="code code-gebergte" text-anchor="middle" dominant-baseline="central" x="680" y="870">m</text>
+      <text id="hoofd-normandie-code" data-item="normandie" data-rol="code" class="code code-plus-gebied" text-anchor="middle" dominant-baseline="central" x="375" y="730">NM</text>
+    </g>
+  </g>
+
+  <g id="belgie" data-kaart="belgie">
+    <path class="kader" d="M0,1035 L265,1035 L380,1150 L380,1400 L0,1400 Z"/>
+    <path class="kader-belgie kader-rand" d="M0,1035 L265,1035 L380,1150 L380,1400 L0,1400 Z"/>
+    <g clip-path="url(#kader-belgie)">
+      <rect class="zee" x="0" y="1035" width="380" height="365"/>
+      <g class="laag-land">
+        <path class="land land-overig" d="M0,1035 L120,1035 L110,1100 L0,1100 Z"/>
+        <path class="land land-overig" d="M300,1050 L380,1100 L380,1400 L300,1400 L290,1250 Z"/>
+        <path class="land land-overig" d="M0,1290 L110,1290 L130,1400 L0,1400 Z"/>
+        <path id="belgie-vlaanderen-vlak" data-item="vlaanderen" data-rol="vlak" class="land" fill="#a39d4c" d="M60,1100 L220,1085 L250,1160 L190,1200 L70,1195 Z"/>
+        <path id="belgie-wallonie-vlak" data-item="wallonie" data-rol="vlak" class="land" fill="#a39d4c" d="M70,1195 L190,1200 L250,1160 L290,1250 L260,1320 L130,1290 L110,1230 Z"/>
+        <path class="land" fill="#a39d4c" stroke="#6d5b4b" stroke-width="1" d="M150,1150 L185,1145 L195,1170 L160,1180 Z"/>
+      </g>
+      <g class="laag-gebergte">
+        <ellipse id="belgie-ardennen-vlak" data-item="ardennen" data-rol="vlak" class="gebergte" fill="#8f8377" fill-opacity="0.85" cx="215" cy="1270" rx="60" ry="35" transform="rotate(-12 215 1270)"/>
+      </g>
+      <g class="laag-rivieren">
+        <path id="belgie-maas-lijn" data-item="maas" data-rol="lijn" class="rivier" d="M190,1330 L205,1260 L180,1200 L130,1180"/>
+        <path id="belgie-schelde-lijn" data-item="schelde" data-rol="lijn" class="rivier" d="M60,1230 L110,1190 L150,1120 L170,1090"/>
+      </g>
+      <g class="laag-raak">
+        <path id="belgie-maas-raak" data-item="maas" data-rol="raak" class="raak" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" d="M190,1330 L205,1260 L180,1200 L130,1180"/>
+        <path id="belgie-schelde-raak" data-item="schelde" data-rol="raak" class="raak" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" d="M60,1230 L110,1190 L150,1120 L170,1090"/>
+      </g>
+      <g class="laag-stippen">
+        <circle id="belgie-brussel-stip" data-item="brussel" data-rol="stip" class="stip" r="3.2" cx="172" cy="1165"/>
+        <circle id="belgie-antwerpen-stip" data-item="antwerpen" data-rol="stip" class="stip" r="3.2" cx="175" cy="1100"/>
+      </g>
+      <g class="laag-codes">
+        <text id="belgie-vlaanderen-code" data-item="vlaanderen" data-rol="code" class="code code-gebied" text-anchor="middle" dominant-baseline="central" x="100" y="1140">K</text>
+        <text id="belgie-wallonie-code" data-item="wallonie" data-rol="code" class="code code-gebied" text-anchor="middle" dominant-baseline="central" x="150" y="1245">L</text>
+        <text id="belgie-ardennen-code" data-item="ardennen" data-rol="code" class="code code-gebergte" text-anchor="middle" dominant-baseline="central" x="225" y="1275">l</text>
+        <text id="belgie-brussel-code" data-item="brussel" data-rol="code" class="code code-stad" text-anchor="start" dominant-baseline="central" x="180" y="1165">3</text>
+        <text id="belgie-antwerpen-code" data-item="antwerpen" data-rol="code" class="code code-stad" text-anchor="start" dominant-baseline="central" x="182" y="1108">9</text>
+        <text id="belgie-schelde-code" data-item="schelde" data-rol="code" class="code code-water" text-anchor="middle" dominant-baseline="central" x="78" y="1205">g</text>
+        <text id="belgie-maas-code" data-item="maas" data-rol="code" class="code code-water" text-anchor="middle" dominant-baseline="central" x="215" y="1215">h</text>
+      </g>
+    </g>
+  </g>
+
+  <g id="namen"></g>
+</svg>

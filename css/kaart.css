@@ -1,0 +1,94 @@
+/* kaart.css - kaartviewer, markeringen, namen-pillen (taak 3) */
+
+.kaart-houder {
+  position: relative;
+  overflow: hidden;
+  background: #a8bdc9;
+}
+
+.kaart-vak {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: default;
+}
+
+.kaart-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.kaart-svg text {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- namen-pillen ---------- */
+.naam-pil rect {
+  fill: #fff;
+  stroke: #9aa7b0;
+  stroke-width: 0.8;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+.naam-pil text {
+  font-family: Arimo, Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  fill: #1e2a33;
+  pointer-events: none;
+}
+
+.naam-pil-neutraal rect {
+  fill: #e4e4e4;
+  stroke: #9a9a9a;
+}
+
+.naam-pil-neutraal text {
+  fill: #555;
+}
+
+/* neutrale tikstip (toets aanwijzen) */
+.tik-punt {
+  fill: #8a8a8a;
+  fill-opacity: 0.8;
+  stroke: #fff;
+  stroke-width: 1;
+}
+
+/* ---------- raakvlakken tonen (correctiescherm) ---------- */
+.toon-raak [data-rol="raak"] {
+  fill: rgba(229, 72, 77, 0.35) !important;
+}
+
+.toon-raak [data-rol="raak"][stroke="transparent"] {
+  fill: none !important;
+  stroke: rgba(229, 72, 77, 0.35) !important;
+}
+
+.raak-cirkel {
+  fill: rgba(229, 72, 77, 0.08);
+  stroke: rgba(229, 72, 77, 0.6);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+/* markeer-klassen op de oorspronkelijke elementen: de tekening zelf zit in de
+   markeerlaag (kaart.js); deze regels geven alleen een zachte extra stijl */
+.kaart-svg .is-focus[data-rol="code"] {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kaart-svg animate {
+    display: none;
+  }
+}

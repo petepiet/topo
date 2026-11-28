@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href="../../css/correctie.css">
+<script type="importmap">{"imports":{"http://localhost:8005/js/kaart.js":"http://localhost:8005/tests/taak5-nep/kaart.js"}}</script>
+<main id=m></main>
+<script type=module>
+import { open, sluit } from "/js/schermen/correctie.js";
+const K="topo.v1.nep";
+const lees=()=>JSON.parse(localStorage.getItem(K)||"{}");
+const opslag={correcties:id=>lees()[id]||null,bewaarCorrecties:(id,c)=>{const o=lees();o[id]=c;localStorage.setItem(K,JSON.stringify(o))},wisCorrecties:id=>{const o=lees();delete o[id];localStorage.setItem(K,JSON.stringify(o))}};
+const app={opslag,ga:x=>console.log("ga",x),ui:{maakKop:(c,t)=>{const h=document.createElement("header");h.style.cssText="background:#2c74b3;color:#fff;padding:12px";h.textContent=t;c.appendChild(h)}},
+ async laadOpdracht(id){const c=opslag.correcties(id); if(c) return {opdracht:c.opdracht,svgTekst:c.svg}; return {opdracht:await (await fetch("opdracht.json")).json(), svgTekst:await (await fetch("mini.svg")).text()};}};
+window.app=app; window.open5=()=>open(document.getElementById("m"),{opdrachtId:"west-europa"},app);
+open5();
+</script>

@@ -1,0 +1,41 @@
+{
+  "kleuren": {
+    "zee": "#a8bdc9",
+    "meer": "#a8bdc9",
+    "kust": "#2b86c5",
+    "rivier": "#2b86c5",
+    "ierland": "#f3e88e",
+    "overig": "#f2ecb3",
+    "vk": "#9fbe7e",
+    "noordIerland": "#8fa878",
+    "nederland": "#f2973e",
+    "belgie": "#a39d4c",
+    "luxemburg": "#5e7044",
+    "duitsland": "#f7e43c",
+    "frankrijk": "#a3a3d8",
+    "gebergte": "#8f8377",
+    "landsgrens": "#6d5b4b",
+    "regiogrens": "#6d5b4b",
+    "vkLijn": "#4d4d4d",
+    "ruhrRand": "#333333",
+    "stip": "#1a1a1a",
+    "kaderWit": "#ffffff",
+    "kaderRand": "#9a9a9a",
+    "titelbalk": "#2c74b3"
+  },
+  "dikte": {
+    "kust": 0.8,
+    "rivier": 1.6,
+    "riverDeco": 1.1,
+    "landsgrens": 0.9,
+    "regiogrens": 0.8,
+    "vkLijn": 2.8,
+    "ruhrRand": 0.9,
+    "kader": 7,
+    "kaderRand": 1,
+    "stipStraal": 3.2,
+    "codeAfstand": 5
+  },
+  "gebergteOpacity": 0.85,
+  "lettertype": "Arimo, Arial, Helvetica, sans-serif"
+}

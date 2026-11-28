@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>typen.js test (nep)</title>
+<script type="importmap">{"imports":{"/js/kaart.js":"/tests/taak4-nep/kaart.js"}}</script>
+<link rel="stylesheet" href="/css/effecten.css">
+<link rel="stylesheet" href="/css/typen.css">
+<style>html,body{margin:0;height:100%;font-family:Arimo,Arial,sans-serif;font-size:18px}#app{height:100%}</style>
+</head><body><main id="app"></main>
+<script type="module">
+import * as typen from "/js/schermen/typen.js";
+import * as geluid from "/js/geluid.js";
+import * as effecten from "/js/effecten.js";
+import * as ui from "/tests/taak4-nep/ui.js";
+const q = new URLSearchParams(location.search);
+const modus = q.get("modus") || "oefen";
+const mk = (id, code, naam, groep, stijl, kaarten, x, y, ant) => ({ id, code, naam, groep, stijl, soort: "stip", antwoorden: ant || [naam], kaarten });
+const items = [
+  mk("rhone", "k", "Rhône", "wateren", "water", ["hoofd"], 150, 100),
+  mk("belgie", "E", "België", "landen", "land", ["hoofd"], 300, 60),
+  mk("kanaal", "b", "Het Kanaal", "wateren", "water", ["hoofd"], 100, 200, ["Het Kanaal", "het Kanaal", "Kanaal"]),
+  mk("antwerpen", "9", "Antwerpen", "steden", "stad", ["belgie"], 250, 250),
+  mk("pyr", "n", "Pyreneeën", "gebergten", "gebergte", ["hoofd"], 200, 150),
+  mk("maas", "h", "Maas", "wateren", "water", ["hoofd", "belgie"], 350, 300),
+];
+const opdracht = { id: "t", titel: "Test", items, codestijlen: {
+  land: { kleur: "#1a1a1a", vet: true, schuin: false }, water: { kleur: "#1f78c1", vet: true, schuin: false },
+  stad: { kleur: "#d6204e", vet: true, schuin: false }, gebergte: { kleur: "#1a1a1a", vet: false, schuin: false } } };
+const pos = { rhone: [150,100], belgie:[300,60], kanaal:[100,200], antwerpen:[250,250], pyr:[200,150], maas:[350,300] };
+const svgTekst = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350">${items.map(i => `<text data-item="${i.id}" data-rol="code" x="${pos[i.id][0]}" y="${pos[i.id][1]}" font-size="20" text-anchor="middle">${i.code}</text>`).join("")}</svg>`;
+window.__ga = [];
+const store = { geluid: q.get("geluid") !== "uit", halvePunten: q.get("half") === "1" };
+const app = { ga: (s, p) => window.__ga.push([s, p]), opslag: { instellingen: () => store }, geluid, effecten, ui };
+window.__geluid = geluid;
+window.__sessieOnderdelen = { typen };
+typen.open(document.getElementById("app"), { opdrachtId: "t", opdracht, svgTekst, itemIds: items.map(i => i.id), modus, vorm: "typen", niveau: modus === "toets" ? null : 3 }, app);
+window.__typen = typen;
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "name": "topo-kaart",
+  "private": true,
+  "type": "module",
+  "description": "Hulpscript dat kaart.svg maakt uit Natural Earth-data",
+  "scripts": { "kaart": "node maak-kaart.mjs west-europa" },
+  "devDependencies": { "d3-geo": "^3.1.1", "d3-shape": "^3.2.0", "mapshaper": "^0.6.100" }
+}

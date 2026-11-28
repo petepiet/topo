@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Taak 3 demo</title>
+<!-- Demo voor taak 3. Parameters: ?scherm=slepen|aanwijzen  &modus=oefen|toets  &kaart=mini|echt  &plus=1  &echt=1 (echte js/sessie.js i.p.v. nep) -->
+<link rel="stylesheet" href="../css/kaart.css">
+<link rel="stylesheet" href="../css/oefenen.css">
+<style>
+  html,body{margin:0;height:100%;font-family:Arimo,Arial,sans-serif}
+  .nep-kop{display:flex;align-items:center;gap:12px;height:56px;padding:0 8px;background:#2c74b3;color:#fff;font-size:20px;font-weight:700;flex:0 0 auto}
+  .nep-terug{min-width:48px;min-height:48px;font-size:22px;background:transparent;border:0;color:#fff}
+  #uitslag{padding:20px;font-size:18px}
+</style>
+<script>
+  // Zonder ?echt=1 wordt js/sessie.js vervangen door de nep-versie in tests/taak3-nep/
+  const q = new URLSearchParams(location.search);
+  if (!q.get("echt")) {
+    const s = document.createElement("script");
+    s.type = "importmap";
+    s.textContent = JSON.stringify({ imports: { "/js/sessie.js": "/tests/taak3-nep/sessie.js" } });
+    document.head.appendChild(s);
+  }
+</script>
+</head>
+<body>
+<main id="scherm"></main>
+<script type="module">
+  const q = new URLSearchParams(location.search);
+  const kaartSoort = q.get("kaart") || "mini";
+  const scherm = q.get("scherm") || "slepen";
+  const modus = q.get("modus") || "oefen";
+  const ui = await import("/tests/taak3-nep/ui.js");
+  const geluid = await import("/tests/taak3-nep/geluid.js");
+  const effecten = await import("/tests/taak3-nep/effecten.js");
+  const moduls = { slepen: await import("/js/schermen/slepen.js"), aanwijzen: await import("/js/schermen/aanwijzen.js") };
+
+  let opdracht, svgTekst;
+  if (kaartSoort === "echt") {
+    opdracht = await (await fetch("/opdrachten/west-europa/opdracht.json")).json();
+    svgTekst = await (await fetch("/opdrachten/west-europa/kaart.svg")).text();
+  } else {
+    opdracht = await (await fetch("/tests/taak3-nep/opdracht.json")).json();
+    svgTekst = await (await fetch("/tests/fixtures/mini-kaart.svg")).text();
+  }
+  const keuze = q.get("plus") ? opdracht.items : opdracht.items.filter((i) => i.groep !== "plus");
+  const main = document.getElementById("scherm");
+  let huidigeModule = null;
+
+  const app = {
+    ui, geluid, effecten,
+    opslag: {},
+    ga(naam, p) {
+      if (huidigeModule) huidigeModule.sluit();
+      huidigeModule = null;
+      main.innerHTML = "";
+      if (naam === "slepen" || naam === "aanwijzen") {
+        huidigeModule = moduls[naam];
+        huidigeModule.open(main, p, app);
+      } else {
+        window.__laatste = { naam, p };
+        main.innerHTML = `<div id="uitslag"><h2>Scherm: ${naam}</h2><pre id="uitslag-json">${JSON.stringify((p && p.resultaat) || p || {}, null, 1)}</pre><button id="opnieuw">Opnieuw</button></div>`;
+        document.getElementById("opnieuw").onclick = () => start();
+      }
+    },
+    laadOpdracht: async () => ({ opdracht, svgTekst }),
+  };
+  window.__app = app;
+  window.__log = [];
+  function start() {
+    app.ga(scherm, { opdrachtId: opdracht.id, opdracht, svgTekst, itemIds: keuze.map((i) => i.id), modus, vorm: scherm, niveau: scherm === "slepen" ? 1 : 2 });
+  }
+  window.__start = start;
+  start();
+</script>
+</body>
+</html>

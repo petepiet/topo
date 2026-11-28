@@ -1,0 +1,365 @@
+{
+ "versie": 1,
+ "id": "mini",
+ "titel": "Mini-kaart (test)",
+ "kaart": "kaart.svg",
+ "kaarten": [
+  {
+   "id": "hoofd",
+   "naam": "West-Europa"
+  },
+  {
+   "id": "belgie",
+   "naam": "Uitsnede België"
+  }
+ ],
+ "groepen": [
+  {
+   "id": "landen",
+   "naam": "Landen",
+   "blok": "cito"
+  },
+  {
+   "id": "hoofdsteden",
+   "naam": "Hoofdsteden",
+   "blok": "cito"
+  },
+  {
+   "id": "steden",
+   "naam": "Steden",
+   "blok": "cito"
+  },
+  {
+   "id": "wateren",
+   "naam": "Wateren",
+   "blok": "cito"
+  },
+  {
+   "id": "gebieden",
+   "naam": "Gebieden",
+   "blok": "cito"
+  },
+  {
+   "id": "gebergten",
+   "naam": "Gebergten",
+   "blok": "cito"
+  },
+  {
+   "id": "plus",
+   "naam": "Plus",
+   "blok": "plus"
+  }
+ ],
+ "items": [
+  {
+   "id": "ierland",
+   "code": "A",
+   "naam": "Ierland",
+   "groep": "landen",
+   "soort": "vlak",
+   "stijl": "land",
+   "antwoorden": [
+    "Ierland"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "verenigd-koninkrijk",
+   "code": "B",
+   "naam": "Verenigd Koninkrijk",
+   "groep": "landen",
+   "soort": "vlak",
+   "stijl": "land",
+   "antwoorden": [
+    "Verenigd Koninkrijk"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "nederland",
+   "code": "C",
+   "naam": "Nederland",
+   "groep": "landen",
+   "soort": "vlak",
+   "stijl": "land",
+   "antwoorden": [
+    "Nederland"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "duitsland",
+   "code": "D",
+   "naam": "Duitsland",
+   "groep": "landen",
+   "soort": "vlak",
+   "stijl": "land",
+   "antwoorden": [
+    "Duitsland"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "belgie",
+   "code": "E",
+   "naam": "België",
+   "groep": "landen",
+   "soort": "vlak",
+   "stijl": "land",
+   "antwoorden": [
+    "België"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "luxemburg-land",
+   "code": "F",
+   "naam": "Luxemburg",
+   "groep": "landen",
+   "soort": "vlak",
+   "stijl": "land",
+   "antwoorden": [
+    "Luxemburg"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "frankrijk",
+   "code": "G",
+   "naam": "Frankrijk",
+   "groep": "landen",
+   "soort": "vlak",
+   "stijl": "land",
+   "antwoorden": [
+    "Frankrijk"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "brussel",
+   "code": "3",
+   "naam": "Brussel",
+   "groep": "hoofdsteden",
+   "soort": "stip",
+   "stijl": "stad",
+   "antwoorden": [
+    "Brussel"
+   ],
+   "kaarten": [
+    "hoofd",
+    "belgie"
+   ]
+  },
+  {
+   "id": "luxemburg-stad",
+   "code": "4",
+   "naam": "Luxemburg",
+   "groep": "hoofdsteden",
+   "soort": "stip",
+   "stijl": "stad",
+   "antwoorden": [
+    "Luxemburg"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "antwerpen",
+   "code": "9",
+   "naam": "Antwerpen",
+   "groep": "steden",
+   "soort": "stip",
+   "stijl": "stad",
+   "antwoorden": [
+    "Antwerpen"
+   ],
+   "kaarten": [
+    "belgie"
+   ]
+  },
+  {
+   "id": "lyon",
+   "code": "14",
+   "naam": "Lyon",
+   "groep": "steden",
+   "soort": "stip",
+   "stijl": "stad",
+   "antwoorden": [
+    "Lyon"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "atlantische-oceaan",
+   "code": "a",
+   "naam": "Atlantische Oceaan",
+   "groep": "wateren",
+   "soort": "label",
+   "stijl": "water",
+   "antwoorden": [
+    "Atlantische Oceaan"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "noordzee",
+   "code": "c",
+   "naam": "Noordzee",
+   "groep": "wateren",
+   "soort": "label",
+   "stijl": "water",
+   "antwoorden": [
+    "Noordzee"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "schelde",
+   "code": "g",
+   "naam": "Schelde",
+   "groep": "wateren",
+   "soort": "lijn",
+   "stijl": "water",
+   "antwoorden": [
+    "Schelde"
+   ],
+   "kaarten": [
+    "belgie"
+   ]
+  },
+  {
+   "id": "maas",
+   "code": "h",
+   "naam": "Maas",
+   "groep": "wateren",
+   "soort": "lijn",
+   "stijl": "water",
+   "antwoorden": [
+    "Maas"
+   ],
+   "kaarten": [
+    "hoofd",
+    "belgie"
+   ]
+  },
+  {
+   "id": "schotland",
+   "code": "H",
+   "naam": "Schotland",
+   "groep": "gebieden",
+   "soort": "vlak",
+   "stijl": "gebied",
+   "antwoorden": [
+    "Schotland"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "engeland",
+   "code": "I",
+   "naam": "Engeland",
+   "groep": "gebieden",
+   "soort": "vlak",
+   "stijl": "gebied",
+   "antwoorden": [
+    "Engeland"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "vlaanderen",
+   "code": "K",
+   "naam": "Vlaanderen",
+   "groep": "gebieden",
+   "soort": "vlak",
+   "stijl": "gebied",
+   "antwoorden": [
+    "Vlaanderen"
+   ],
+   "kaarten": [
+    "belgie"
+   ]
+  },
+  {
+   "id": "wallonie",
+   "code": "L",
+   "naam": "Wallonië",
+   "groep": "gebieden",
+   "soort": "vlak",
+   "stijl": "gebied",
+   "antwoorden": [
+    "Wallonië"
+   ],
+   "kaarten": [
+    "belgie"
+   ]
+  },
+  {
+   "id": "ardennen",
+   "code": "l",
+   "naam": "Ardennen",
+   "groep": "gebergten",
+   "soort": "vlak",
+   "stijl": "gebergte",
+   "antwoorden": [
+    "Ardennen"
+   ],
+   "kaarten": [
+    "belgie"
+   ]
+  },
+  {
+   "id": "alpen",
+   "code": "m",
+   "naam": "Alpen",
+   "groep": "gebergten",
+   "soort": "vlak",
+   "stijl": "gebergte",
+   "antwoorden": [
+    "Alpen"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  },
+  {
+   "id": "normandie",
+   "code": "NM",
+   "naam": "Normandië",
+   "groep": "plus",
+   "soort": "vlak",
+   "stijl": "plus-gebied",
+   "antwoorden": [
+    "Normandië"
+   ],
+   "kaarten": [
+    "hoofd"
+   ]
+  }
+ ]
+}

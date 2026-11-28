@@ -1,0 +1,51 @@
+/* Correctiescherm (taak 5) */
+.corr-scherm { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; background: #f6f4ee; }
+.corr-lijf { flex: 1; min-height: 0; display: flex; flex-direction: row; }
+.corr-kaartvak { position: relative; flex: 0 0 64%; min-width: 0; min-height: 0; background: #a8bdc9; }
+.corr-kaart { position: absolute; inset: 0; touch-action: none; }
+.corr-kaart svg { touch-action: none; }
+.corr-paneel { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 8px; gap: 8px; overflow: hidden; }
+@media (orientation: portrait) {
+  .corr-lijf { flex-direction: column; }
+  .corr-kaartvak { flex: 0 0 58%; }
+}
+
+.corr-banner { background: #ffe066; color: #3a2e00; font-weight: 700; padding: 8px 12px; border-radius: 8px; }
+.corr-banner[hidden] { display: none; }
+.corr-balk { display: flex; flex-wrap: wrap; gap: 8px; }
+.corr-knop { min-height: 48px; min-width: 48px; padding: 8px 14px; border: 0; border-radius: 10px; background: #2c74b3; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.corr-knop.is-aan { background: #e5484d; }
+.corr-knop.corr-gevaar { background: #8a2a2e; }
+.corr-knop.corr-stil { background: #d6d3c8; color: #222; }
+.corr-melding { min-height: 1.2em; font-size: 15px; color: #333; }
+
+.corr-inhoud { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.corr-gekozen { display: flex; align-items: center; gap: 8px; justify-content: space-between; min-height: 48px; font-size: 15px; }
+.corr-gekozen-tekst { font-weight: 700; font-size: 18px; }
+.corr-lijst { flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.corr-groepkop { margin: 10px 0 4px; padding: 6px 10px; background: #2c74b3; color: #fff; border-radius: 6px; font-size: 16px; }
+.corr-regel { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin: 0 0 4px; padding: 6px 10px; border: 2px solid transparent; border-radius: 8px; background: #fff; font: inherit; font-size: 17px; text-align: left; cursor: pointer; }
+.corr-regel.is-gekozen { border-color: #ff8a00; background: #fff4e0; }
+.corr-code { min-width: 2.2em; font-size: 19px; }
+.corr-naam { flex: 1; }
+.corr-vink { font-size: 13px; background: #ffe066; border-radius: 6px; padding: 2px 6px; }
+
+.corr-form { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; touch-action: pan-y; }
+.corr-form.is-wachten { outline: 3px solid #ff8a00; border-radius: 8px; }
+.corr-veld { display: flex; flex-direction: column; gap: 4px; }
+.corr-veldnaam { font-size: 14px; font-weight: 700; }
+.corr-veld input[type="text"], .corr-veld textarea, .corr-veld select { min-height: 48px; padding: 6px 10px; font: inherit; font-size: 18px; border: 2px solid #9aa7b0; border-radius: 8px; background: #fff; box-sizing: border-box; width: 100%; }
+.corr-vink-rij { display: flex; align-items: center; gap: 8px; min-height: 48px; font-size: 17px; }
+.corr-vink-rij input { width: 24px; height: 24px; }
+.corr-acties { display: flex; gap: 8px; flex-wrap: wrap; }
+.corr-uitleg { font-size: 15px; margin: 0; }
+.corr-fout-tekst { color: #b3261e; font-weight: 700; min-height: 1.2em; }
+.corr-fout { padding: 16px; color: #b3261e; }
+
+/* markeringen in de kaart */
+.corr-kaart .corr-gekozen-el { outline: none; }
+.corr-kaart text.corr-gekozen-el { stroke: #ff8a00; stroke-width: 3; paint-order: stroke; }
+.corr-kaart circle.corr-gekozen-el { stroke: #ff8a00; stroke-width: 2.5; }
+.corr-kaart .corr-sleept { cursor: grabbing; }
+.corr-kaart [data-rol="code"], .corr-kaart [data-rol="stip"] { cursor: grab; }
+.corr-raakcirkel { fill: rgba(229, 72, 77, 0.18); stroke: #e5484d; stroke-width: 1; vector-effect: non-scaling-stroke; }

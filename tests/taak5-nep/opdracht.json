@@ -1,0 +1,6 @@
+{"versie":1,"id":"west-europa","titel":"T","kaart":"kaart.svg","kaarten":[{"id":"hoofd","naam":"West-Europa"},{"id":"belgie","naam":"Uitsnede België"}],
+"groepen":[{"id":"landen","naam":"Landen","blok":"cito"},{"id":"steden","naam":"Steden","blok":"cito"},{"id":"plus","naam":"Plus TOPO","blok":"plus"}],
+"codestijlen":{"land":{"kleur":"#1a1a1a","vet":true,"schuin":false},"stad":{"kleur":"#d6204e","vet":true,"schuin":false},"plus-stad":{"kleur":"#2b2b2b","vet":false,"schuin":false}},
+"items":[{"id":"frankrijk","code":"G","naam":"Frankrijk","groep":"landen","soort":"vlak","stijl":"land","antwoorden":["Frankrijk"],"kaarten":["hoofd"],"geo":{},"correctie":{}},
+{"id":"lyon","code":"14","naam":"Lyon","groep":"steden","soort":"stip","stijl":"stad","antwoorden":["Lyon"],"kaarten":["hoofd"],"geo":{},"correctie":{}},
+{"id":"brussel","code":"3","naam":"Brussel","groep":"steden","soort":"stip","stijl":"stad","antwoorden":["Brussel"],"kaarten":["hoofd","belgie"],"geo":{},"correctie":{}}]}

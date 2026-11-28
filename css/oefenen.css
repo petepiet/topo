@@ -1,0 +1,274 @@
+/* oefenen.css
+   Twee delen, elk met een eigen kopje. Taak 3 schrijft alleen onder
+   "slepen + aanwijzen". Taak 4 (typen) heeft sinds de wijziging op het ontwerp
+   een eigen bestand: css/typen.css. */
+
+/* slepen + aanwijzen */
+
+html:has(.oef-scherm),
+body:has(.oef-scherm) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.oef-scherm {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: #f6f4ee;
+  font-family: Arimo, Arial, Helvetica, sans-serif;
+  color: #1e2a33;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.oef-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+}
+
+/* liggend: kaart links (64%), paneel rechts */
+.oef-kaart {
+  flex: 0 0 64%;
+  min-width: 0;
+  position: relative;
+}
+
+.oef-paneel {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* staand: kaart boven (58%), paneel onder */
+@media (orientation: portrait) {
+  .oef-body {
+    flex-direction: column;
+  }
+  .oef-kaart {
+    flex: 0 0 58%;
+  }
+}
+
+.oef-voortgangsrij {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.oef-voortgangsrij > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.oef-knop {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e2a33;
+  background: #fff;
+  border: 2px solid #c9d3da;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.oef-knop:active {
+  background: #eaf1f6;
+}
+
+.oef-knop-hoofd {
+  background: #2c74b3;
+  border-color: #2c74b3;
+  color: #fff;
+}
+
+.oef-knop-hoofd:active {
+  background: #245f93;
+}
+
+.oef-knop[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.oef-inlever {
+  align-self: flex-end;
+}
+
+/* ---------- slepen: naamkaartjes in het bakje ---------- */
+
+.slepen-bakje {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+@media (orientation: portrait) {
+  .slepen-bakje {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 48px;
+    align-content: start;
+  }
+}
+
+.naamkaartje {
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+  font-size: 18px;
+  line-height: 1.15;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  flex: 0 0 auto;
+}
+
+.naamkaartje.is-opgepakt {
+  visibility: hidden;
+}
+
+.naamkaartje.is-nieuw {
+  animation: kaartje-in 220ms ease-out;
+}
+
+@keyframes kaartje-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* de zwevende kopie tijdens het slepen; positie via left/top */
+.sleep-zweef {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.sleep-zweef .naamkaartje {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  cursor: grabbing;
+  white-space: nowrap;
+}
+
+/* driehoekje onder het kaartje; de punt is het mikpunt */
+.sleep-zweef::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: -9px;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 10px solid #fff;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* ---------- aanwijzen ---------- */
+
+.aanwijzen-opdracht {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.aanwijzen-label {
+  font-size: 18px;
+  color: #4a5a66;
+}
+
+.aanwijzen-naam {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.aanwijzen-groep {
+  font-size: 16px;
+  color: #6b7a86;
+}
+
+.aanwijzen-knoppen {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aanwijzen-melding {
+  min-height: 1.4em;
+  font-size: 18px;
+  color: #4a5a66;
+}
+
+/* ---------- Inleveren-dialoog ---------- */
+
+.bevestig-laag {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 30, 40, 0.45);
+  font-family: Arimo, Arial, Helvetica, sans-serif;
+}
+
+.bevestig-doos {
+  width: min(420px, 90vw);
+  padding: 20px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.bevestig-doos p {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.bevestig-knoppen {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* typen */
+/* (taak 4 gebruikt css/typen.css) */
