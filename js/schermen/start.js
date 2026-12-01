@@ -39,7 +39,26 @@ export async function open(container, params, app) {
   }
   if (gesloten) return;
 
+  // Meerdere topobladen: een kop erboven, en per "sectie" (bijv. Europa, Nederland) een eigen tussenkop.
+  // In index.json kan per blad: titel, sectie, nieuw (true = label "Nieuw"), verborgen (true = niet tonen).
+  index = index.filter((o) => o && o.id && !o.verborgen);
+  if (index.length > 1) {
+    inhoud.classList.add('start-breed');
+    inhoud.append(el('h2', 'start-kop', 'Kies een topoblad'));
+  }
+  const metSecties = index.some((o) => o.sectie);
+  let raster = null;
+  let huidigeSectie = null;
+  const nieuwRaster = () => { raster = el('div', 'opdracht-raster'); inhoud.append(raster); };
+  if (!metSecties) nieuwRaster();
+  if (index.length === 1) raster.classList.add('is-enkel');
+
   for (const o of index) {
+    if (metSecties && (o.sectie || 'Overig') !== huidigeSectie) {
+      huidigeSectie = o.sectie || 'Overig';
+      inhoud.append(el('h3', 'start-sectie', huidigeSectie));
+      nieuwRaster();
+    }
     const stand = opslag.opdrachtStand(o.id);
     const kaart = el('button', 'opdracht-kaart');
     kaart.type = 'button';
@@ -51,7 +70,9 @@ export async function open(container, params, app) {
     plaatje.addEventListener('error', () => plaatje.classList.add('is-leeg'));
 
     const tekst = el('div', 'opdracht-tekst');
-    tekst.append(el('h2', 'opdracht-titel', o.titel));
+    const titel = el('h2', 'opdracht-titel', o.titel || o.id);
+    if (o.nieuw) titel.append(el('span', 'opdracht-nieuw', 'Nieuw'));
+    tekst.append(titel);
     const sterrenBlok = el('div', 'opdracht-sterren');
     [['Slepen', 1], ['Aanwijzen', 2], ['Typen', 3]].forEach(([naam, n]) => {
       const rij = el('div', 'sterrij');
@@ -68,7 +89,7 @@ export async function open(container, params, app) {
 
     kaart.append(plaatje, tekst);
     kaart.addEventListener('click', () => app.ga('kiezen', { opdrachtId: o.id }));
-    inhoud.append(kaart);
+    raster.append(kaart);
   }
 
   bouwInstellingen(container, tandwiel, app, index);
@@ -109,10 +130,25 @@ function bouwInstellingen(container, tandwiel, app, index) {
   schakelaar('Half punt voor een kleine tikfout', inst.halvePunten, (v) => opslag.zetInstelling('halvePunten', v));
   paneel.append(el('p', 'uitleg', 'Bij typen: één letter fout of een vergeten trema geeft een half punt.'));
 
+  // Correctiescherm: bij meer dan één blad eerst kiezen welk blad.
+  let keuze = null;
+  if (index.length > 1) {
+    const rij = el('label', 'instelling-keuze');
+    rij.append(el('span', '', 'Blad voor correctie'));
+    keuze = document.createElement('select');
+    for (const o of index) {
+      const optie = document.createElement('option');
+      optie.value = o.id;
+      optie.textContent = o.titel || o.id;
+      keuze.append(optie);
+    }
+    rij.append(keuze);
+    paneel.append(rij);
+  }
   const correctie = el('button', 'knop-klein', 'Correctiescherm (voor ouders)');
   correctie.type = 'button';
   correctie.addEventListener('click', () => {
-    const id = (index[0] && index[0].id) || 'west-europa';
+    const id = keuze ? keuze.value : ((index[0] && index[0].id) || 'west-europa');
     app.ga('correctie', { opdrachtId: id });
   });
   paneel.append(correctie);

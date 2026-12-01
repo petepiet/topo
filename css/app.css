@@ -176,9 +176,23 @@ h1, h2, p { margin: 0; }
 
 /* ---------- startscherm ---------- */
 .start-inhoud { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 16px; align-items: stretch; }
+.start-kop { margin: 4px auto 0; width: 100%; max-width: 1000px; font-size: 1.25rem; }
+.start-sectie { margin: 8px auto -4px; width: 100%; max-width: 1000px; font-size: 1rem; color: #4a5a66; text-transform: uppercase; letter-spacing: 0.04em; }
+.opdracht-raster {
+  display: grid; gap: 16px; width: 100%; max-width: 1000px; margin: 0 auto;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+}
+.opdracht-raster.is-enkel { max-width: 640px; grid-template-columns: 1fr; }
+.start-breed .wie-balk { max-width: 1000px; }
+.opdracht-nieuw {
+  display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px;
+  background: #f2a900; color: #fff; font-size: 0.75rem; font-weight: 700; vertical-align: middle;
+}
+.instelling-keuze { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+.instelling-keuze select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #c7d0d6; background: #fff; }
 .opdracht-kaart {
   display: flex; gap: 16px; align-items: stretch; text-align: left;
-  width: 100%; max-width: 640px; margin: 0 auto;
+  width: 100%;
   min-height: 120px; padding: 12px;
   border: 0; border-radius: 16px; background: var(--wit); box-shadow: var(--schaduw);
 }

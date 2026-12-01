@@ -1,5 +1,5 @@
 // Service worker: offline werken. Versienummer ophogen = nieuwe cache, oude wordt gewist.
-const VERSIE = 'topo-v10';
+const VERSIE = 'topo-v11';
 
 const APP_BESTANDEN = [
   './',
@@ -13,17 +13,26 @@ const APP_BESTANDEN = [
   'fonts/arimo-400.woff2', 'fonts/arimo-700.woff2', 'fonts/arimo-400-italic.woff2', 'fonts/arimo-700-italic.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
 ];
-const OPDRACHT_BESTANDEN = [
-  'opdrachten/index.json',
-  'opdrachten/west-europa/opdracht.json',
-  'opdrachten/west-europa/kaart.svg',
-];
+// Topobladen: alles wat in opdrachten/index.json staat, wordt meegenomen voor offline gebruik.
+async function opdrachtBestanden() {
+  const lijst = ['opdrachten/index.json'];
+  try {
+    const r = await fetch(new Request('opdrachten/index.json', { cache: 'reload' }));
+    const index = await r.json();
+    for (const o of index) {
+      if (!o || !o.id) continue;
+      lijst.push(`opdrachten/${o.id}/opdracht.json`, `opdrachten/${o.id}/kaart.svg`);
+    }
+  } catch (e) { lijst.push('opdrachten/west-europa/opdracht.json', 'opdrachten/west-europa/kaart.svg'); }
+  return lijst;
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSIE);
     // Elk bestand apart: een bestand dat (nog) niet bestaat mag de installatie niet laten mislukken.
-    await Promise.all([...APP_BESTANDEN, ...OPDRACHT_BESTANDEN].map(async (pad) => {
+    const opdrachten = await opdrachtBestanden();
+    await Promise.all([...APP_BESTANDEN, ...opdrachten].map(async (pad) => {
       try {
         const antwoord = await fetch(new Request(pad, { cache: 'reload' }));
         if (antwoord.ok) await cache.put(pad, antwoord);
